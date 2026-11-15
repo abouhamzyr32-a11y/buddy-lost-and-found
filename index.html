@@ -172,6 +172,45 @@
     .modal h2 { font-size: 21px; }
     .modal-close { border: 0; background: #f1f2ec; border-radius: 50%; height: 30px; width: 30px; font-size: 17px; }
     .modal-copy { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 9px 0 18px; }
+    .training-warning { padding: 14px 16px; margin-bottom: 18px; border: 1px solid #f1c8cc; border-radius: 13px; background: #fff3f3; color: #8c2932; font-size: 12px; line-height: 1.5; }
+    .training-warning strong { display: block; margin-bottom: 3px; }
+    .training-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); gap: 18px; align-items: start; }
+    .training-panel { min-width: 0; }
+    .training-panel + .training-panel { margin-top: 18px; }
+    .training-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .training-fields .field { margin-bottom: 0; }
+    .training-upload { display: block; border: 1px dashed #96bfdf; border-radius: 12px; padding: 16px; background: #f5faff; color: #164a7e; cursor: pointer; }
+    .training-upload:hover { background: #edf7ff; }
+    .training-upload strong, .training-upload span { display: block; }
+    .training-upload strong { margin-bottom: 4px; font-size: 13px; }
+    .training-upload span { color: #5b7a99; font-size: 11px; line-height: 1.45; }
+    .training-upload input { width: 100%; margin-top: 10px; font-size: 11px; }
+    .training-class-preview { padding: 10px 12px; margin: 12px 0 0; border-radius: 10px; background: #eef7ff; color: #174e82; font-size: 12px; }
+    .training-tip { color: #657f98; font-size: 11px; line-height: 1.55; }
+    .training-status { min-height: 18px; margin: 10px 0 0; color: #557493; font-size: 11px; }
+    .training-status.error { color: #b4232f; }
+    .training-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 15px; }
+    .training-stat { padding: 12px; border: 1px solid #e0edf8; border-radius: 12px; background: #f9fcff; }
+    .training-stat strong { display: block; color: #124a80; font-size: 19px; }
+    .training-stat span { display: block; margin-top: 3px; color: #66809a; font-size: 10px; }
+    .training-model-status { padding: 12px; border-radius: 12px; background: #edf7ff; color: #235881; font-size: 11px; line-height: 1.5; }
+    .training-model-status strong { display: block; color: #123f70; font-size: 12px; margin-bottom: 3px; }
+    .training-class-list { display: grid; gap: 8px; margin-top: 12px; }
+    .training-class-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 10px; border: 1px solid #e3eef8; border-radius: 10px; color: #355b7e; font-size: 10px; }
+    .training-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
+    .training-toolbar input { flex: 1 1 180px; min-width: 0; }
+    .training-toolbar input, .training-toolbar select { min-height: 40px; padding: 8px 10px; border: 1px solid #d7e6f2; border-radius: 9px; background: #fff; color: #164a7e; font-size: 12px; }
+    .training-toolbar .primary { min-height: 40px; padding: 9px 12px; }
+    .training-sample-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .training-sample-card { overflow: hidden; border: 1px solid #dceaf6; border-radius: 12px; background: #fff; }
+    .training-sample-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eef5fb; }
+    .training-sample-meta { padding: 10px; min-width: 0; }
+    .training-sample-meta strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #123f70; font-size: 11px; }
+    .training-sample-meta span { display: block; margin-top: 4px; color: #69819a; font-size: 10px; }
+    .training-sample-meta button { margin-top: 8px; border: 0; padding: 0; background: transparent; color: #b4232f; font-size: 10px; font-weight: 700; }
+    .training-empty { padding: 24px 12px; border: 1px dashed #cfe0ee; border-radius: 12px; color: #65809a; text-align: center; font-size: 12px; grid-column: 1 / -1; }
+    .training-small-note { margin: 9px 0 0; color: #748aa0; font-size: 10px; line-height: 1.45; }
+    .training-panel .back-button { display: inline-flex; align-items: center; text-decoration: none; }
     :root {
       --ink: #103c70;
       --muted: #587493;
@@ -239,6 +278,7 @@
     @media (max-width: 780px) {
       .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .staff-layout { grid-template-columns: 1fr; }
+      .training-grid { grid-template-columns: 1fr; }
       .hero { padding: 45px 6% 38px; }
       .hero:after { right: -15px; top: 18px; font-size: 125px; opacity: .6; }
     }
@@ -296,6 +336,13 @@
       .back-button { padding: 9px 10px; font-size: 11px; }
       .staff-tabs { display: none; }
       .panel { padding: 16px; border-radius: 15px; }
+      .training-fields { grid-template-columns: 1fr; gap: 10px; }
+      .training-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .training-stat { padding: 10px 8px; }
+      .training-stat strong { font-size: 17px; }
+      .training-stat span { font-size: 9px; }
+      .training-sample-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .training-warning { font-size: 11px; }
       .two-fields { gap: 8px; }
       .field input, .field textarea, .field select { min-height: 44px; font-size: 16px; }
       .field textarea { min-height: 82px; }
@@ -416,6 +463,7 @@
         <button class="tab-button active" data-tab="intake" role="tab">Add an item</button>
         <button class="tab-button" data-tab="inventory" role="tab">Inventory</button>
         <button class="tab-button" data-tab="inquiries" role="tab">Inquiries <span id="inquiryBadge"></span></button>
+        <button class="tab-button" id="trainingAdminTabButton" data-tab="training" role="tab" hidden>AI Lab</button>
       </div>
       <div id="intakeTab" class="staff-tab-panel">
         <div class="staff-layout">
@@ -459,6 +507,76 @@
       <div id="inquiriesTab" class="staff-tab-panel" hidden>
         <div class="panel"><h2>Claim inquiries</h2><p class="panel-intro">People who found a possible match can leave a note for your team.</p><div id="inquiryList"></div></div>
       </div>
+      <div id="trainingTab" class="staff-tab-panel" hidden>
+        <div class="training-warning"><strong>Local prototype — not secure</strong>
+          This screen is shown only after the configured demo email signs in, but this is not real super-admin authentication. Photos stay in this browser on this device. Do not upload student faces, names, or other identifying details.
+        </div>
+        <div class="training-grid">
+          <div>
+            <form class="panel training-panel" id="trainingUploadForm">
+              <h2>Build the photo dataset</h2>
+              <p class="panel-intro">Add clear examples and label each batch. Buddy will index these photos so you can review and export them for training.</p>
+              <div class="training-fields">
+                <div class="field"><label for="trainingItemType">Item type *</label>
+                  <select id="trainingItemType" required>
+                    <option value="">Choose an item type</option>
+                    <option>Water bottle</option>
+                    <option>Lunch box</option>
+                    <option>Backpack</option>
+                    <option>Jacket</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="field"><label for="trainingColor">Main color *</label><input id="trainingColor" required maxlength="32" placeholder="e.g. Pink and purple"></div>
+              </div>
+              <div class="field" style="margin-top:12px"><label for="trainingPattern">Pattern or design *</label><input id="trainingPattern" required maxlength="48" placeholder="e.g. Unicorns, floral, solid"></div>
+              <p class="training-class-preview">Model class: <strong id="trainingClassPreview">Choose labels to preview the class</strong></p>
+              <div class="field" style="margin-top:12px"><label for="trainingPhotos">Training photos *</label>
+                <label class="training-upload" for="trainingPhotos"><strong>Select photos for this class</strong><span>Up to 20 images per batch. Use varied angles, backgrounds, and lighting.</span><input id="trainingPhotos" type="file" accept="image/*" multiple required></label>
+              </div>
+              <p class="training-tip">Use a distinct class for each combination you want the model to recognize. Start with a manageable set of categories and collect varied examples; adding many one-off designs can make a classifier unreliable.</p>
+              <button class="primary staff-submit" id="saveTrainingPhotos" type="submit">Add photos to dataset</button>
+              <p class="training-status" id="trainingUploadStatus" role="status"></p>
+            </form>
+            <section class="panel training-panel" aria-labelledby="trainingIndexTitle">
+              <h2 id="trainingIndexTitle">Indexed photos</h2>
+              <p class="panel-intro">Browse, search, sort, and remove labeled examples stored on this device.</p>
+              <div class="training-toolbar">
+                <input id="trainingSearch" type="search" placeholder="Search labels or filenames" aria-label="Search training photos">
+                <select id="trainingSort" aria-label="Sort training photos">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="class">Group by class</option>
+                </select>
+                <button class="primary" id="exportTrainingData" type="button" disabled>Export dataset ZIP</button>
+              </div>
+              <div class="training-sample-list" id="trainingSampleList"></div>
+              <p class="training-status" id="trainingIndexStatus" role="status"></p>
+            </section>
+          </div>
+          <aside>
+            <section class="panel training-panel">
+              <h2>Dataset overview</h2>
+              <p class="panel-intro">The index groups images by their item, color, and design labels.</p>
+              <div class="training-summary">
+                <div class="training-stat"><strong id="trainingPhotoCount">0</strong><span>photos</span></div>
+                <div class="training-stat"><strong id="trainingClassCount">0</strong><span>classes</span></div>
+                <div class="training-stat"><strong id="trainingReadyCount">0</strong><span>classes with 20+ photos</span></div>
+              </div>
+              <div class="training-class-list" id="trainingClassList"><div class="training-empty">No labeled photos yet.</div></div>
+            </section>
+            <section class="panel training-panel">
+              <h2>Model status</h2>
+              <div class="training-model-status"><strong>Native image model is not connected</strong>
+                This prototype organizes and exports labeled examples; it does not train or run an image-recognition model yet.
+              </div>
+              <p class="training-tip" style="margin:12px 0">Export creates a ZIP of class folders plus an index file. Review the files before importing them into a training tool or using them to build a model.</p>
+              <a class="back-button" href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener noreferrer">Open Teachable Machine ↗</a>
+              <p class="training-small-note">Opening the training site and uploading a dataset there will send the chosen photos to that service.</p>
+            </section>
+          </aside>
+        </div>
+      </div>
     </section>
   </main>
   <footer><span>Buddy Lost &amp; Found</span><span>Prototype · Items stay in this browser</span></footer>
@@ -498,6 +616,9 @@
       const STORAGE_KEY = "buddy-lost-found-v1";
       const STAFF_SESSION_KEY = "buddy-staff-email";
       const STAFF_EMAIL_DOMAIN = "@aisj.edu.sa";
+      const SUPER_ADMIN_EMAIL = "innovation@aisj.edu.sa";
+      const TRAINING_DB_NAME = "buddy-ai-training-v1";
+      const TRAINING_STORE_NAME = "samples";
       const demoItems = [
         { id: "demo-bottle", name: "Patterned water bottle", category: "Drinkware", color: "Pink and purple", description: "Pink and purple water bottle with a unicorn pattern and a silver lid.", emoji: "🧴", bg: "#e8dff0", date: "2026-10-24", status: "available", photos: [], location: "Front desk", notes: "", demo: true },
         { id: "demo-jacket", name: "Denim jacket", category: "Clothing", color: "Blue", description: "Blue denim jacket with brass buttons and a red plaid lining. Brand tag inside collar.", emoji: "🧥", bg: "#dce8e9", date: "2026-10-22", status: "available", photos: [], location: "Office closet", notes: "Tag says size M", demo: true },
@@ -510,6 +631,83 @@
       let state = loadState();
       let selectedPhotos = [];
       let selectedItemId = null;
+      let trainingDbPromise;
+      let trainingSamples = [];
+      let trainingImageUrls = [];
+
+      function isSuperAdmin() {
+        return (sessionStorage.getItem(STAFF_SESSION_KEY) || "").toLowerCase() === SUPER_ADMIN_EMAIL;
+      }
+
+      function getTrainingDatabase() {
+        if (!window.indexedDB) throw new Error("This browser does not support local training-photo storage.");
+        if (!trainingDbPromise) {
+          trainingDbPromise = new Promise((resolve, reject) => {
+            const request = indexedDB.open(TRAINING_DB_NAME, 1);
+            request.onupgradeneeded = () => {
+              const database = request.result;
+              if (!database.objectStoreNames.contains(TRAINING_STORE_NAME)) {
+                const store = database.createObjectStore(TRAINING_STORE_NAME, { keyPath: "id" });
+                store.createIndex("classLabel", "classLabel", { unique: false });
+                store.createIndex("createdAt", "createdAt", { unique: false });
+              }
+            };
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error || new Error("Could not open the local training-photo database."));
+            request.onblocked = () => reject(new Error("The training-photo database is blocked by another open Buddy tab. Close other Buddy tabs and try again."));
+          });
+        }
+        return trainingDbPromise;
+      }
+
+      async function getTrainingSamples() {
+        const database = await getTrainingDatabase();
+        return new Promise((resolve, reject) => {
+          const transaction = database.transaction(TRAINING_STORE_NAME, "readonly");
+          const request = transaction.objectStore(TRAINING_STORE_NAME).getAll();
+          request.onsuccess = () => resolve(request.result || []);
+          request.onerror = () => reject(request.error || new Error("Could not load indexed training photos."));
+          transaction.onabort = () => reject(transaction.error || new Error("Loading indexed training photos was interrupted."));
+        });
+      }
+
+      async function saveTrainingSamples(samples) {
+        const database = await getTrainingDatabase();
+        return new Promise((resolve, reject) => {
+          const transaction = database.transaction(TRAINING_STORE_NAME, "readwrite");
+          const store = transaction.objectStore(TRAINING_STORE_NAME);
+          transaction.oncomplete = resolve;
+          transaction.onerror = () => reject(transaction.error || new Error("Could not save training photos."));
+          transaction.onabort = () => reject(transaction.error || new Error("Saving training photos was interrupted."));
+          try {
+            samples.forEach((sample) => store.put(sample));
+          } catch (error) {
+            transaction.abort();
+            reject(error);
+          }
+        });
+      }
+
+      async function deleteTrainingSample(id) {
+        const database = await getTrainingDatabase();
+        return new Promise((resolve, reject) => {
+          const transaction = database.transaction(TRAINING_STORE_NAME, "readwrite");
+          transaction.objectStore(TRAINING_STORE_NAME).delete(id);
+          transaction.oncomplete = resolve;
+          transaction.onerror = () => reject(transaction.error || new Error("Could not delete the training photo."));
+          transaction.onabort = () => reject(transaction.error || new Error("Deleting the training photo was interrupted."));
+        });
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const [header, encoded] = dataUrl.split(",");
+        const match = header.match(/^data:(.*?);base64$/);
+        if (!match || !encoded) throw new Error("Could not prepare the resized training photo.");
+        const binary = atob(encoded);
+        const bytes = new Uint8Array(binary.length);
+        for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+        return new Blob([bytes], { type: match[1] });
+      }
 
       function loadState() {
         try {
@@ -654,6 +852,208 @@
           return `<div class="inquiry-row"><b>${escapeHtml(inquiry.name)} · ${escapeHtml(item ? item.name : "Item no longer in inventory")}</b><p>${escapeHtml(inquiry.contact)}${pickupDate ? `<br>Pickup date: ${escapeHtml(pickupDate)}` : ""}</p><span>${escapeHtml(new Date(inquiry.createdAt).toLocaleString())}</span></div>`;
         }).join("") : `<p class="panel-intro">No inquiries yet. When someone asks about an item, their message will show up here.</p>`;
       }
+      function trainingClassLabel() {
+        const type = $("#trainingItemType").value.trim();
+        const color = $("#trainingColor").value.trim();
+        const pattern = $("#trainingPattern").value.trim();
+        return type && color && pattern ? `${type} / ${color} / ${pattern}` : "";
+      }
+      function updateTrainingClassPreview() {
+        $("#trainingClassPreview").textContent = trainingClassLabel() || "Choose item type, color, and design";
+      }
+      function renderTrainingSamples() {
+        trainingImageUrls.forEach((url) => URL.revokeObjectURL(url));
+        trainingImageUrls = [];
+
+        const query = $("#trainingSearch").value.trim().toLowerCase();
+        const sort = $("#trainingSort").value;
+        const filtered = trainingSamples.filter((sample) => `${sample.classLabel} ${sample.originalName}`.toLowerCase().includes(query));
+        filtered.sort((a, b) => {
+          if (sort === "oldest") return String(a.createdAt).localeCompare(String(b.createdAt));
+          if (sort === "class") return a.classLabel.localeCompare(b.classLabel) || String(b.createdAt).localeCompare(String(a.createdAt));
+          return String(b.createdAt).localeCompare(String(a.createdAt));
+        });
+
+        const list = $("#trainingSampleList");
+        if (!filtered.length) {
+          list.innerHTML = `<div class="training-empty">${trainingSamples.length ? "No photos match that search." : "No training photos yet. Add a labeled batch above to create the dataset."}</div>`;
+        } else {
+          list.innerHTML = filtered.map((sample) => {
+            const imageUrl = URL.createObjectURL(sample.image);
+            trainingImageUrls.push(imageUrl);
+            return `<article class="training-sample-card">
+              <img src="${imageUrl}" alt="${escapeHtml(sample.classLabel)} training example">
+              <div class="training-sample-meta">
+                <strong title="${escapeHtml(sample.classLabel)}">${escapeHtml(sample.classLabel)}</strong>
+                <span title="${escapeHtml(sample.originalName)}">${escapeHtml(sample.originalName)} · ${escapeHtml(formatDate(sample.createdAt.slice(0, 10)))}</span>
+                <button type="button" data-training-delete="${escapeHtml(sample.id)}">Remove photo</button>
+              </div>
+            </article>`;
+          }).join("");
+        }
+
+        const classCounts = new Map();
+        trainingSamples.forEach((sample) => classCounts.set(sample.classLabel, (classCounts.get(sample.classLabel) || 0) + 1));
+        const classes = [...classCounts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+        $("#trainingPhotoCount").textContent = String(trainingSamples.length);
+        $("#trainingClassCount").textContent = String(classes.length);
+        $("#trainingReadyCount").textContent = String(classes.filter(([, count]) => count >= 20).length);
+        $("#trainingClassList").innerHTML = classes.length ? classes.map(([label, count]) => `
+          <div class="training-class-row"><span>${escapeHtml(label)}</span><strong>${count} photo${count === 1 ? "" : "s"}${count >= 20 ? " · good start" : " · add more examples"}</strong></div>`).join("") : `<div class="training-empty">No labeled photos yet.</div>`;
+        $("#exportTrainingData").disabled = trainingSamples.length === 0;
+        $("#trainingIndexStatus").classList.remove("error");
+      }
+
+      async function loadTrainingLab() {
+        $("#trainingIndexStatus").textContent = "Loading photos saved on this device…";
+        trainingSamples = await getTrainingSamples();
+        renderTrainingSamples();
+        $("#trainingIndexStatus").classList.remove("error");
+        $("#trainingIndexStatus").textContent = trainingSamples.length
+          ? `${trainingSamples.length} labeled photo${trainingSamples.length === 1 ? "" : "s"} indexed on this device.`
+          : "Your labeled photo dataset is empty.";
+      }
+
+      function crc32(bytes) {
+        let crc = 0xffffffff;
+        for (let index = 0; index < bytes.length; index += 1) {
+          crc = (crc >>> 8) ^ CRC32_TABLE[(crc ^ bytes[index]) & 0xff];
+        }
+        return (crc ^ 0xffffffff) >>> 0;
+      }
+
+      const CRC32_TABLE = (() => {
+        const table = new Uint32Array(256);
+        for (let index = 0; index < table.length; index += 1) {
+          let value = index;
+          for (let bit = 0; bit < 8; bit += 1) value = value & 1 ? 0xedb88320 ^ (value >>> 1) : value >>> 1;
+          table[index] = value >>> 0;
+        }
+        return table;
+      })();
+
+      function createTrainingZip(entries) {
+        const encoder = new TextEncoder();
+        const localParts = [];
+        const centralParts = [];
+        let offset = 0;
+        const date = new Date();
+        const dosTime = (date.getHours() << 11) | (date.getMinutes() << 5) | Math.floor(date.getSeconds() / 2);
+        const dosDate = ((Math.max(1980, date.getFullYear()) - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate();
+
+        entries.forEach((entry) => {
+          const nameBytes = encoder.encode(entry.path);
+          const data = entry.bytes;
+          const checksum = crc32(data);
+          const localHeader = new Uint8Array(30 + nameBytes.length);
+          const localView = new DataView(localHeader.buffer);
+          localView.setUint32(0, 0x04034b50, true);
+          localView.setUint16(4, 20, true);
+          localView.setUint16(6, 0x0800, true);
+          localView.setUint16(8, 0, true);
+          localView.setUint16(10, dosTime, true);
+          localView.setUint16(12, dosDate, true);
+          localView.setUint32(14, checksum, true);
+          localView.setUint32(18, data.length, true);
+          localView.setUint32(22, data.length, true);
+          localView.setUint16(26, nameBytes.length, true);
+          localView.setUint16(28, 0, true);
+          localHeader.set(nameBytes, 30);
+          localParts.push(localHeader, data);
+
+          const centralHeader = new Uint8Array(46 + nameBytes.length);
+          const centralView = new DataView(centralHeader.buffer);
+          centralView.setUint32(0, 0x02014b50, true);
+          centralView.setUint16(4, 20, true);
+          centralView.setUint16(6, 20, true);
+          centralView.setUint16(8, 0x0800, true);
+          centralView.setUint16(10, 0, true);
+          centralView.setUint16(12, dosTime, true);
+          centralView.setUint16(14, dosDate, true);
+          centralView.setUint32(16, checksum, true);
+          centralView.setUint32(20, data.length, true);
+          centralView.setUint32(24, data.length, true);
+          centralView.setUint16(28, nameBytes.length, true);
+          centralView.setUint16(30, 0, true);
+          centralView.setUint16(32, 0, true);
+          centralView.setUint16(34, 0, true);
+          centralView.setUint16(36, 0, true);
+          centralView.setUint32(38, 0, true);
+          centralView.setUint32(42, offset, true);
+          centralHeader.set(nameBytes, 46);
+          centralParts.push(centralHeader);
+          offset += localHeader.length + data.length;
+        });
+
+        const centralSize = centralParts.reduce((size, part) => size + part.length, 0);
+        const end = new Uint8Array(22);
+        const endView = new DataView(end.buffer);
+        endView.setUint32(0, 0x06054b50, true);
+        endView.setUint16(4, 0, true);
+        endView.setUint16(6, 0, true);
+        endView.setUint16(8, entries.length, true);
+        endView.setUint16(10, entries.length, true);
+        endView.setUint32(12, centralSize, true);
+        endView.setUint32(16, offset, true);
+        endView.setUint16(20, 0, true);
+        return new Blob([...localParts, ...centralParts, end], { type: "application/zip" });
+      }
+
+      function safeFilePart(value) {
+        return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "other";
+      }
+
+      function trainingClassFolder(label) {
+        let hash = 2166136261;
+        for (const character of label) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619) >>> 0;
+        return `${safeFilePart(label)}-${hash.toString(16).padStart(8, "0")}`;
+      }
+
+      async function exportTrainingDataset() {
+        if (!isSuperAdmin()) throw new Error("Only the configured demo super admin can export training photos.");
+        if (!trainingSamples.length) throw new Error("Add at least one labeled photo before exporting.");
+        if (trainingSamples.length > 65534) throw new Error("This prototype ZIP export supports up to 65,534 photos at a time.");
+
+        const counts = new Map();
+        trainingSamples.forEach((sample) => counts.set(sample.classLabel, (counts.get(sample.classLabel) || 0) + 1));
+        const files = [];
+        const indexSamples = [];
+        for (const sample of trainingSamples) {
+          const classFolder = trainingClassFolder(sample.classLabel);
+          const baseName = safeFilePart(sample.originalName.replace(/\.[^.]+$/, ""));
+          const path = `images/${classFolder}/${baseName}-${safeFilePart(sample.id).slice(-8)}.jpg`;
+          const bytes = new Uint8Array(await sample.image.arrayBuffer());
+          files.push({ path, bytes });
+          indexSamples.push({
+            id: sample.id,
+            path,
+            originalFileName: sample.originalName,
+            classLabel: sample.classLabel,
+            itemType: sample.itemType,
+            color: sample.color,
+            pattern: sample.pattern,
+            addedAt: sample.createdAt
+          });
+        }
+        const manifest = {
+          format: "Buddy labeled image dataset",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          imageCount: indexSamples.length,
+          classes: [...counts.entries()].map(([label, imageCount]) => ({ label, folder: trainingClassFolder(label), imageCount })),
+          images: indexSamples
+        };
+        files.unshift({ path: "index.json", bytes: new TextEncoder().encode(JSON.stringify(manifest, null, 2)) });
+        const archive = createTrainingZip(files);
+        const link = document.createElement("a");
+        const objectUrl = URL.createObjectURL(archive);
+        link.href = objectUrl;
+        link.download = "buddy-training-dataset.zip";
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      }
+
       function renderAll() {
         renderResults();
         if (!$("#searchResultsPage").hidden) renderSearchResults($("#resultsSearchInput").value);
@@ -674,13 +1074,17 @@
           <button data-nav="browse"><span aria-hidden="true">▦</span>Found</button>
           <button data-nav="login"><span aria-hidden="true">♙</span>Staff</button>`;
       }
-      function renderStaffNav() {
+      function renderStaffNav(activeTab) {
         $("#mobileNav").classList.add("staff-nav");
         $("#mobileNav").innerHTML = `
           <button data-nav="intake"><span>＋</span>Add item</button>
           <button data-nav="inventory"><span>▣</span>My items</button>
           <button data-nav="inquiries"><span>✉</span>Inquiries</button>
+          ${isSuperAdmin() ? `<button data-nav="training"><span>✦</span>AI Lab</button>` : ""}
           <button data-nav="logout"><span>↪</span>Log out</button>`;
+        $("#mobileNav").querySelectorAll("[data-nav]").forEach((button) => {
+          button.classList.toggle("active", button.dataset.nav === activeTab);
+        });
       }
       function setActivePublicNav(navName) {
         $("#mobileNav").querySelectorAll("[data-nav]").forEach((button) => {
@@ -706,10 +1110,15 @@
       }
       function openStaff(tab) {
         if (!sessionStorage.getItem(STAFF_SESSION_KEY)) { openLogin(); return; }
+        if (tab === "training" && !isSuperAdmin()) {
+          showToast("The AI Lab is only available to the configured demo super admin.");
+          tab = "intake";
+        }
         $("#searchPage").style.display = "none";
         $("#searchResultsPage").hidden = true;
         $("#staffPage").style.display = "block";
-        renderStaffNav();
+        $("#trainingAdminTabButton").hidden = !isSuperAdmin();
+        renderStaffNav(tab || "intake");
         $("#staffSession").textContent = sessionStorage.getItem(STAFF_SESSION_KEY);
         $("#staffToggle").textContent = "Staff workspace";
         selectTab(tab || "intake");
@@ -727,8 +1136,21 @@
         closeLogin();
       }
       function selectTab(tab) {
+        if (tab === "training" && !isSuperAdmin()) {
+          showToast("The AI Lab is only available to the configured demo super admin.");
+          tab = "intake";
+        }
         document.querySelectorAll(".tab-button").forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
+        $("#mobileNav").querySelectorAll("[data-nav]").forEach((button) => {
+          button.classList.toggle("active", button.dataset.nav === tab);
+        });
         document.querySelectorAll(".staff-tab-panel").forEach((panel) => { panel.hidden = panel.id !== `${tab}Tab`; });
+        if (tab === "training") {
+          loadTrainingLab().catch((error) => {
+            $("#trainingIndexStatus").textContent = error.message || "Could not load the training photo dataset.";
+            $("#trainingIndexStatus").classList.add("error");
+          });
+        }
       }
       function resizeImage(file) {
         return new Promise((resolve, reject) => {
@@ -772,13 +1194,13 @@
         sessionStorage.setItem(STAFF_SESSION_KEY, email);
         $("#loginForm").reset();
         closeLogin();
-        openStaff("intake");
+        openStaff(isSuperAdmin() ? "training" : "intake");
       });
       $("#loginModal").addEventListener("click", (event) => { if (event.target === $("#loginModal")) closeLogin(); });
       $("#mobileNav").addEventListener("click", (event) => {
         const button = event.target.closest("[data-nav]");
         if (!button) return;
-        if (button.dataset.nav === "intake" || button.dataset.nav === "inventory" || button.dataset.nav === "inquiries") {
+        if (button.dataset.nav === "intake" || button.dataset.nav === "inventory" || button.dataset.nav === "inquiries" || button.dataset.nav === "training") {
           selectTab(button.dataset.nav);
           return;
         }
@@ -823,6 +1245,108 @@
         else openLogin();
       }));
       document.querySelectorAll(".tab-button").forEach((button) => button.addEventListener("click", () => selectTab(button.dataset.tab)));
+      ["#trainingItemType", "#trainingColor", "#trainingPattern"].forEach((selector) => {
+        $(selector).addEventListener("input", updateTrainingClassPreview);
+        $(selector).addEventListener("change", updateTrainingClassPreview);
+      });
+      $("#trainingUploadForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const status = $("#trainingUploadStatus");
+        const button = $("#saveTrainingPhotos");
+        const files = [...$("#trainingPhotos").files];
+        const classLabel = trainingClassLabel();
+        if (!isSuperAdmin()) {
+          status.textContent = "The AI Lab is only available to the configured demo super admin.";
+          status.classList.add("error");
+          return;
+        }
+        if (!classLabel) {
+          status.textContent = "Choose an item type, color, and pattern before adding photos.";
+          status.classList.add("error");
+          return;
+        }
+        if (!files.length || files.length > 20) {
+          status.textContent = "Choose between 1 and 20 training photos in a batch.";
+          status.classList.add("error");
+          return;
+        }
+        const invalidFile = files.find((file) => !file.type.startsWith("image/") || file.type === "image/svg+xml" || file.size > 12 * 1024 * 1024);
+        if (invalidFile) {
+          status.textContent = invalidFile.size > 12 * 1024 * 1024
+            ? `${invalidFile.name} is larger than 12 MB. Choose a smaller image.`
+            : `${invalidFile.name} is not a supported raster image. Choose a JPG, PNG, GIF, or WebP photo.`;
+          status.classList.add("error");
+          return;
+        }
+
+        button.disabled = true;
+        status.classList.remove("error");
+        try {
+          const createdAt = new Date().toISOString();
+          const samples = [];
+          for (let index = 0; index < files.length; index += 1) {
+            status.textContent = `Preparing photo ${index + 1} of ${files.length}…`;
+            const resized = await resizeImage(files[index]);
+            samples.push({
+              id: window.crypto && crypto.randomUUID ? crypto.randomUUID() : `sample-${Date.now()}-${index}-${Math.random().toString(36).slice(2, 8)}`,
+              classLabel,
+              itemType: $("#trainingItemType").value,
+              color: $("#trainingColor").value.trim(),
+              pattern: $("#trainingPattern").value.trim(),
+              originalName: files[index].name,
+              createdAt,
+              image: dataUrlToBlob(resized)
+            });
+          }
+          await saveTrainingSamples(samples);
+          $("#trainingUploadForm").reset();
+          updateTrainingClassPreview();
+          await loadTrainingLab();
+          status.textContent = `Added ${samples.length} photo${samples.length === 1 ? "" : "s"} to “${classLabel}”.`;
+        } catch (error) {
+          status.textContent = error.message || "Could not add the training photos.";
+          status.classList.add("error");
+        } finally {
+          button.disabled = false;
+        }
+      });
+      $("#trainingSearch").addEventListener("input", renderTrainingSamples);
+      $("#trainingSort").addEventListener("change", renderTrainingSamples);
+      $("#trainingSampleList").addEventListener("click", async (event) => {
+        const button = event.target.closest("[data-training-delete]");
+        if (!button) return;
+        if (!isSuperAdmin()) {
+          $("#trainingIndexStatus").textContent = "The AI Lab is only available to the configured demo super admin.";
+          $("#trainingIndexStatus").classList.add("error");
+          return;
+        }
+        const sample = trainingSamples.find((entry) => entry.id === button.dataset.trainingDelete);
+        if (!sample || !window.confirm(`Remove "${sample.originalName}" from the local training dataset?`)) return;
+        button.disabled = true;
+        try {
+          await deleteTrainingSample(sample.id);
+          await loadTrainingLab();
+          $("#trainingIndexStatus").textContent = `Removed “${sample.originalName}” from this device.`;
+        } catch (error) {
+          $("#trainingIndexStatus").textContent = error.message || "Could not remove the training photo.";
+          $("#trainingIndexStatus").classList.add("error");
+        }
+      });
+      $("#exportTrainingData").addEventListener("click", async () => {
+        const button = $("#exportTrainingData");
+        button.disabled = true;
+        $("#trainingIndexStatus").classList.remove("error");
+        $("#trainingIndexStatus").textContent = "Preparing the labeled dataset ZIP…";
+        try {
+          await exportTrainingDataset();
+          $("#trainingIndexStatus").textContent = "Dataset ZIP downloaded with class folders and an index.json manifest.";
+        } catch (error) {
+          $("#trainingIndexStatus").textContent = error.message || "Could not export the training dataset.";
+          $("#trainingIndexStatus").classList.add("error");
+        } finally {
+          button.disabled = trainingSamples.length === 0;
+        }
+      });
       $("#itemPhotos").addEventListener("change", async (event) => {
         const files = [...event.target.files].slice(0, 3);
         $("#formMessage").textContent = "";
@@ -918,7 +1442,7 @@
       });
       $("#itemDate").value = new Date().toISOString().slice(0, 10);
       renderAll();
-      if (sessionStorage.getItem(STAFF_SESSION_KEY)) openStaff("intake");
+      if (sessionStorage.getItem(STAFF_SESSION_KEY)) openStaff(isSuperAdmin() ? "training" : "intake");
     })();
   </script>
 </body>

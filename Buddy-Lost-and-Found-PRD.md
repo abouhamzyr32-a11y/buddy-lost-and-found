@@ -121,6 +121,14 @@ Reviews a claim or inquiry, checks ownership, and follows the organization’s p
 - Exclude claimed/returned or removed items from ordinary search results.
 - Make status visible to authorized staff and avoid showing stale availability to searchers.
 
+### 6.6 Image training dataset
+
+- Allow designated super admins to curate labeled example images for common school items.
+- Index each image with its item type, color, pattern/design, original filename, and date added.
+- Support reviewing, searching, sorting, removing, and exporting labeled examples with a machine-readable manifest.
+- Keep training images separate from public inventory photos unless an authorized workflow explicitly promotes an image.
+- Treat dataset curation and model training as separate capabilities; a labeled dataset export is not itself a trained or validated model.
+
 ## 7. Data requirements
 
 Each item record should support:
@@ -151,6 +159,7 @@ The app should collect only the information needed to identify, manage, and retu
 - Keep staff-only notes, precise storage locations, claimant information, and verification clues out of public search results.
 - Define how long item photos, inquiries, and search-related data are retained.
 - Provide staff authentication and role-appropriate permissions for intake and inventory management.
+- Restrict training datasets and model controls using server-verified super-admin authorization; hiding a page in client-side code is not access control.
 - Use secure transport and storage for photos and personal information.
 - Provide an appropriate process to report or remove an incorrectly published or sensitive photo.
 
@@ -184,6 +193,7 @@ Metrics should be interpreted alongside the volume of items turned in and the or
 
 - A staff-facing intake workflow and searchable item store.
 - Image storage and an AI/text-and-image matching capability appropriate to the organization’s privacy requirements.
+- A private, role-controlled image-training dataset and a reviewed process for training, evaluating, and publishing model versions.
 - Organization decisions on public access, contact/claim flow, inventory statuses, retention, and release procedures.
 - A pilot with staff and representative inventory before broader launch.
 
@@ -203,4 +213,6 @@ Suggested rollout:
 - What are the organization’s item retention, removal, and disposal policies?
 - Should Buddy ask a follow-up question for vague descriptions, or simply show broad matches and suggestions?
 - Which languages and accessibility requirements must be supported at launch?
+- Which item classes and labeling guidance should be used for model training, and who approves model updates?
+- Which backend will provide authenticated super-admin access and private image storage?
 - What systems, if any, must the app integrate with?
