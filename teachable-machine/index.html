@@ -1,68 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teachable Machine Image Model</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buddy AI Lab</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: #f4f8fc; color: #20261f; font-family: system-ui, sans-serif; }
+    main { width: min(520px, 100%); padding: 32px; border: 1px solid #dce8f2; border-radius: 20px; background: #fff; box-shadow: 0 14px 38px rgba(17, 65, 112, .1); }
+    h1 { margin: 0 0 10px; font-size: 25px; }
+    p { color: #5e7180; font-size: 14px; line-height: 1.6; }
+    a { display: inline-block; margin-top: 10px; padding: 12px 17px; border-radius: 10px; background: #07539a; color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+  </style>
 </head>
 <body>
-    <div>Teachable Machine Image Model</div>
-    <button type="button" onclick="init()">Start</button>
-    <div id="webcam-container"></div>
-    <div id="label-container"></div>
-
-    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
-    <script type="text/javascript">
-        // More API functions:
-        // https://github.com/googlecreativelab/teachablemachine-community/tree/master/libraries/image
-
-        // Replace this value with the model URL from the Teachable Machine export panel.
-        const URL = "{{URL}}";
-
-        let model, webcam, labelContainer, maxPredictions;
-
-        async function init() {
-            if (!URL || URL === "{{URL}}") {
-                document.getElementById("label-container").textContent =
-                    "Add your Teachable Machine model URL before starting.";
-                return;
-            }
-
-            const modelURL = URL + "model.json";
-            const metadataURL = URL + "metadata.json";
-
-            model = await tmImage.load(modelURL, metadataURL);
-            maxPredictions = model.getTotalClasses();
-
-            const flip = true;
-            webcam = new tmImage.Webcam(200, 200, flip);
-            await webcam.setup();
-            await webcam.play();
-            window.requestAnimationFrame(loop);
-
-            document.getElementById("webcam-container").appendChild(webcam.canvas);
-            labelContainer = document.getElementById("label-container");
-            labelContainer.innerHTML = "";
-            for (let i = 0; i < maxPredictions; i++) {
-                labelContainer.appendChild(document.createElement("div"));
-            }
-        }
-
-        async function loop() {
-            webcam.update();
-            await predict();
-            window.requestAnimationFrame(loop);
-        }
-
-        async function predict() {
-            const prediction = await model.predict(webcam.canvas);
-            for (let i = 0; i < maxPredictions; i++) {
-                const classPrediction =
-                    prediction[i].className + ": " + prediction[i].probability.toFixed(2);
-                labelContainer.childNodes[i].innerHTML = classPrediction;
-            }
-        }
-    </script>
+  <main>
+    <h1>Buddy’s built-in AI Lab</h1>
+    <p>The standalone model demo has been replaced. Open Buddy, sign in with the configured super-admin account, and choose <strong>AI Lab</strong> to add item photos, train Buddy’s model on this device, and try predictions without sending photos to an external service.</p>
+    <a href="../index.html">Open Buddy</a>
+  </main>
 </body>
 </html>

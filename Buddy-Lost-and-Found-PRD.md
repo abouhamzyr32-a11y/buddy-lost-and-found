@@ -127,7 +127,10 @@ Reviews a claim or inquiry, checks ownership, and follows the organization’s p
 - Index each image with its item type, color, pattern/design, original filename, and date added.
 - Support reviewing, searching, sorting, removing, and exporting labeled examples with a machine-readable manifest.
 - Keep training images separate from public inventory photos unless an authorized workflow explicitly promotes an image.
-- Treat dataset curation and model training as separate capabilities; a labeled dataset export is not itself a trained or validated model.
+- Let super admins train an item-type image classifier directly in Buddy from the curated training photos, then test it on a separate photo.
+- Train and run a lightweight convolutional image classifier in the browser with the locally bundled TensorFlow.js runtime; keep the training photos and model weights in this browser’s IndexedDB without network uploads.
+- Treat model predictions as suggestions, not proof of item identity or ownership. The browser prototype has no server synchronization, and its demo super-admin check is not secure authentication.
+- Recommend at least 20 varied example photos per item type; model quality must be evaluated on representative items before operational use.
 
 ## 7. Data requirements
 
