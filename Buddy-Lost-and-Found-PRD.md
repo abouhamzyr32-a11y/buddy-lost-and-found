@@ -126,8 +126,10 @@ Reviews a claim or inquiry, checks ownership, and follows the organization’s p
 - Allow designated super admins to curate labeled example images for common school items.
 - Index each image with its item type, color, pattern/design, original filename, and date added.
 - Support reviewing, searching, sorting, removing, and exporting labeled examples with a machine-readable manifest.
-- Keep training images separate from public inventory photos unless an authorized workflow explicitly promotes an image.
+- Let staff add found-item photos to the training dataset during manual intake, using the item name as the class label; allow staff to opt out for an individual item.
+- Keep training images in a separate local dataset even when an intake photo is explicitly included; adding examples does not itself retrain the model.
 - Let super admins train an item-type image classifier directly in Buddy from the curated training photos, then test it on a separate photo.
+- Require a super admin to start each training run manually after new intake examples have accumulated.
 - Train and run a lightweight convolutional image classifier in the browser with the locally bundled TensorFlow.js runtime; keep the training photos and model weights in this browser’s IndexedDB without network uploads.
 - Treat model predictions as suggestions, not proof of item identity or ownership. The browser prototype has no server synchronization, and its demo super-admin check is not secure authentication.
 - Recommend at least 20 varied example photos per item type; model quality must be evaluated on representative items before operational use.

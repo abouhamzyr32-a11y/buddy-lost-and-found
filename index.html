@@ -128,6 +128,11 @@
     .photo-previews { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     .photo-previews img { width: 65px; height: 65px; object-fit: cover; border-radius: 8px; }
     .private-hint { font-size: 10px; color: #8a8f85; margin: -5px 0 14px; }
+    .training-intake-option { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 17px; padding: 12px; border: 1px solid #dceaf5; border-radius: 11px; background: #f5faff; color: #315b7d; cursor: pointer; }
+    .training-intake-option input { flex: 0 0 auto; width: 16px; height: 16px; margin: 2px 0 0; accent-color: #07539a; }
+    .training-intake-option strong, .training-intake-option small { display: block; }
+    .training-intake-option strong { font-size: 11px; }
+    .training-intake-option small { margin-top: 4px; color: #647d94; font-size: 10px; line-height: 1.5; }
     .form-message { min-height: 17px; margin: 8px 0 0; color: #a34c37; font-size: 11px; }
     .staff-submit { width: 100%; }
     .inventory-panel { margin-top: 20px; }
@@ -490,6 +495,7 @@
               <div class="photo-previews" id="photoPreviews"></div>
             </div>
             <div class="private-hint">Tip: for jackets and other hard-to-identify items, include a tag or detail photo.</div>
+            <label class="training-intake-option"><input id="includeInTrainingDataset" type="checkbox" checked><span><strong>Add these photos to Buddy’s training examples</strong><small>They’ll be labeled “<span id="intakeTrainingClassLabel">your item name</span>” and saved on this device. The model updates when an admin trains it in AI Lab.</small></span></label>
             <div class="two-fields">
               <div class="field"><label for="itemDate">Date found</label><input id="itemDate" type="date"></div>
               <div class="field"><label for="staffLocation">Storage location <span style="font-weight:400;color:#888">· staff only</span></label><input id="staffLocation" maxlength="80" placeholder="e.g. Main office, drawer 2"></div>
@@ -524,7 +530,7 @@
           <div>
             <form class="panel training-panel" id="trainingUploadForm">
               <h2>Build the photo dataset</h2>
-              <p class="panel-intro">Add clear examples and label each batch. Buddy will index these photos so you can review and export them for training.</p>
+              <p class="panel-intro">Found-item photos are added to the matching item-name class when staff save an item (unless they opt out). Add more examples here, then train or retrain the model when ready.</p>
               <div class="training-fields">
                 <div class="field"><label for="trainingItemType">Item type *</label>
                   <input id="trainingItemType" list="trainingItemTypes" required maxlength="48" placeholder="e.g. Water bottle">
@@ -777,6 +783,12 @@
         const bytes = new Uint8Array(binary.length);
         for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
         return new Blob([bytes], { type: match[1] });
+      }
+
+      function createTrainingSampleId() {
+        return window.crypto && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `sample-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
       }
 
       function loadState() {
@@ -1653,7 +1665,7 @@
             status.textContent = `Preparing photo ${index + 1} of ${files.length}…`;
             const resized = await resizeImage(files[index]);
             samples.push({
-              id: window.crypto && crypto.randomUUID ? crypto.randomUUID() : `sample-${Date.now()}-${index}-${Math.random().toString(36).slice(2, 8)}`,
+              id: createTrainingSampleId(),
               classLabel,
               itemType: $("#trainingItemType").value,
               color: $("#trainingColor").value.trim(),
@@ -1725,7 +1737,10 @@
           $("#formMessage").textContent = error.message;
         }
       });
-      $("#intakeForm").addEventListener("submit", (event) => {
+      $("#itemName").addEventListener("input", (event) => {
+        $("#intakeTrainingClassLabel").textContent = event.target.value.trim() || "your item name";
+      });
+      $("#intakeForm").addEventListener("submit", async (event) => {
         event.preventDefault();
         const message = $("#formMessage");
         if (!selectedPhotos.length) { message.textContent = "Add at least one item photo before saving."; return; }
@@ -1742,16 +1757,63 @@
           status: "available"
         };
         if (!item.name || !item.description) { message.textContent = "Add an item name and description."; return; }
-        state.items.push(item);
-        if (!saveState()) { state.items.pop(); return; }
-        event.target.reset();
-        selectedPhotos = [];
-        $("#photoPreviews").innerHTML = "";
-        $("#itemDate").value = new Date().toISOString().slice(0, 10);
-        message.textContent = "";
-        renderAll();
-        showToast("Item added — it’s now searchable.");
-        selectTab("inventory");
+        const submitButton = event.target.querySelector('button[type="submit"]');
+        const addToTraining = $("#includeInTrainingDataset").checked;
+        let trainingSamplesForItem = [];
+        submitButton.disabled = true;
+        message.textContent = addToTraining ? "Saving item and adding photos to Buddy’s training examples…" : "";
+        try {
+          if (addToTraining) {
+            const existingTrainingSamples = await getTrainingSamples();
+            const normalizedItemName = item.name.trim().toLocaleLowerCase();
+            const matchingClass = existingTrainingSamples.find((sample) =>
+              sample.classLabel.trim().toLocaleLowerCase() === normalizedItemName);
+            const classLabel = matchingClass ? matchingClass.classLabel : item.name;
+            const createdAt = new Date().toISOString();
+            trainingSamplesForItem = selectedPhotos.map((photo, index) => ({
+              id: createTrainingSampleId(),
+              classLabel,
+              itemType: classLabel,
+              color: item.color,
+              pattern: "",
+              originalName: $("#itemPhotos").files[index] ? $("#itemPhotos").files[index].name : `${item.name}-photo-${index + 1}.jpg`,
+              createdAt,
+              image: dataUrlToBlob(photo)
+            }));
+          }
+          if (trainingSamplesForItem.length) await saveTrainingSamples(trainingSamplesForItem);
+          state.items.push(item);
+          if (!saveState()) {
+            state.items.pop();
+            if (trainingSamplesForItem.length) {
+              try {
+                await Promise.all(trainingSamplesForItem.map((sample) => deleteTrainingSample(sample.id)));
+              } catch (rollbackError) {
+                message.textContent = `The item was not saved, and some training photos could not be rolled back: ${rollbackError.message || "local storage error"}.`;
+                message.classList.add("error");
+                return;
+              }
+            }
+            message.textContent = "The item was not saved. Check browser storage and try again.";
+            return;
+          }
+          event.target.reset();
+          selectedPhotos = [];
+          $("#photoPreviews").innerHTML = "";
+          $("#intakeTrainingClassLabel").textContent = "your item name";
+          $("#itemDate").value = new Date().toISOString().slice(0, 10);
+          message.textContent = "";
+          renderAll();
+          showToast(trainingSamplesForItem.length
+            ? `Item added. ${trainingSamplesForItem.length} photo${trainingSamplesForItem.length === 1 ? "" : "s"} added to “${item.name}” training class; retrain in AI Lab when ready.`
+            : "Item added — it’s now searchable.");
+          selectTab("inventory");
+        } catch (error) {
+          message.textContent = `The item was not saved: ${error.message || "could not save its training photos on this device."}`;
+          message.classList.add("error");
+        } finally {
+          submitButton.disabled = false;
+        }
       });
       $("#inventoryList").addEventListener("change", (event) => {
         const id = event.target.dataset.status;
