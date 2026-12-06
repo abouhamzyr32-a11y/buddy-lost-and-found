@@ -486,7 +486,7 @@
             <p class="panel-intro">A good photo and a few details help Buddy make a better match. Items need at least one photo to appear in search.</p>
             <div class="field"><label for="itemName">What is it? *</label><input id="itemName" required maxlength="70" placeholder="e.g. Water bottle"></div>
             <div class="two-fields">
-              <div class="field"><label for="itemCategory">Category</label><select id="itemCategory"><option>Accessories</option><option>Clothing</option><option>Electronics</option><option>Bags</option><option>Drinkware</option><option>Other</option></select></div>
+              <div class="field"><label for="itemCategory">Category</label><select id="itemCategory"><option>Accessories</option><option>Personal care</option><option>Clothing</option><option>Electronics</option><option>Bags</option><option>Drinkware</option><option>Food containers</option><option>Toys</option><option>Other</option></select></div>
               <div class="field"><label for="itemColor">Main color</label><input id="itemColor" maxlength="40" placeholder="e.g. Pink and purple"></div>
             </div>
             <div class="field"><label for="itemDescription">Describe it *</label><textarea id="itemDescription" required maxlength="300" placeholder="Pattern, brand, distinguishing details..."></textarea></div>
@@ -663,13 +663,17 @@
       const NATIVE_MODEL_KEY = "buddy-native-item-classifier-v1";
       const NATIVE_MODEL_METADATA_KEY = "native-item-classifier";
       const NATIVE_MODEL_IMAGE_SIZE = 96;
-      const demoItems = [
-        { id: "demo-bottle", name: "Patterned water bottle", category: "Drinkware", color: "Pink and purple", description: "Pink and purple water bottle with a unicorn pattern and a silver lid.", emoji: "🧴", bg: "#e8dff0", date: "2026-10-24", status: "available", photos: [], location: "Front desk", notes: "", demo: true },
-        { id: "demo-jacket", name: "Denim jacket", category: "Clothing", color: "Blue", description: "Blue denim jacket with brass buttons and a red plaid lining. Brand tag inside collar.", emoji: "🧥", bg: "#dce8e9", date: "2026-10-22", status: "available", photos: [], location: "Office closet", notes: "Tag says size M", demo: true },
-        { id: "demo-bag", name: "Canvas backpack", category: "Bags", color: "Forest green", description: "Forest green canvas backpack with a small orange patch and two front pockets.", emoji: "🎒", bg: "#e4eadc", date: "2026-10-21", status: "available", photos: [], location: "Front desk", notes: "", demo: true },
-        { id: "demo-keys", name: "Key ring", category: "Accessories", color: "Silver and blue", description: "Three silver keys on a blue fabric keychain with a tiny star charm.", emoji: "🔑", bg: "#f0e8d9", date: "2026-10-20", status: "available", photos: [], location: "Front desk", notes: "", demo: true },
-        { id: "demo-headphones", name: "Wireless headphones", category: "Electronics", color: "White", description: "White over-ear wireless headphones with a soft padded headband.", emoji: "🎧", bg: "#ebe8df", date: "2026-10-18", status: "available", photos: [], location: "Office closet", notes: "", demo: true },
-        { id: "demo-scarf", name: "Striped knitted scarf", category: "Clothing", color: "Orange and cream", description: "Soft knitted scarf with wide orange and cream stripes.", emoji: "🧣", bg: "#f2e4d9", date: "2026-10-17", status: "available", photos: [], location: "Front desk", notes: "", demo: true }
+      const realItems = [
+        { id: "real-food-jar-9244", name: "Stainless steel food jar", category: "Food containers", color: "Silver and pink", description: "Small rounded stainless steel food jar with a bright pink lid and folding carry handle.", status: "available", photos: ["real items/IMG_9244.JPG"], location: "", notes: "" },
+        { id: "real-hairbrush-9246", name: "Pink paddle hairbrush", category: "Personal care", color: "Pink and white", description: "White-handled Uibrush paddle brush with a pink ventilated head and flexible pink bristles.", status: "available", photos: ["real items/IMG_9246.JPG"], location: "", notes: "" },
+        { id: "real-plush-doll-9248", name: "Plush character doll", category: "Toys", color: "White, yellow, and brown", description: "Small soft character doll with fluffy white hair, a yellow bow, blue eyes, and a brown-and-yellow outfit.", status: "available", photos: ["real items/IMG_9248.JPG"], location: "", notes: "" },
+        { id: "real-water-bottle-9250", name: "Pink patterned water bottle", category: "Drinkware", color: "Pink, purple, and teal", description: "Translucent pink bottle decorated with cartoon animals, flowers, and leaves; has a lavender-and-pink flip-top lid.", status: "available", photos: ["real items/IMG_9250.JPG", "real items/IMG_9251.JPG"], location: "", notes: "" },
+        { id: "real-lunch-bag-9252", name: "Light blue Stitch lunch bag", category: "Bags", color: "Light blue", description: "Small insulated lunch bag with a top handle, side pockets, and a Stitch graphic with the words “From a different planet.”", status: "available", photos: ["real items/IMG_9252.JPG"], location: "", notes: "" },
+        { id: "real-hairbrush-9254", name: "Pink Philips hairbrush", category: "Personal care", color: "Pink and white", description: "White-handled Philips hairbrush with a pink ventilated brush head.", status: "available", photos: ["real items/IMG_9254.JPG"], location: "", notes: "" },
+        { id: "real-school-hoodie-9267", name: "Black AISJ zip-up hoodie", category: "Clothing", color: "Black", description: "Black zip-up hoodie with an AISJ crest on the chest; label reads Zaks.", status: "available", photos: ["real items/IMG_9267.JPG", "real items/IMG_9268.JPG", "real items/IMG_9269.JPG"], location: "", notes: "" },
+        { id: "real-spiderman-bottle-9271", name: "Black Spider-Man water bottle", category: "Drinkware", color: "Black", description: "Short black bottle with a flip-top lid and Spider-Man character graphics over a web pattern.", status: "available", photos: ["real items/IMG_9271.JPG"], location: "", notes: "" },
+        { id: "real-winnie-bottle-9272", name: "Winnie the Pooh insulated bottle", category: "Drinkware", color: "Cream", description: "Cream-colored insulated bottle with repeated Winnie the Pooh face illustrations and a metal lid.", status: "available", photos: ["real items/IMG_9272.JPG"], location: "", notes: "" },
+        { id: "real-navy-hoodie-9273", name: "Navy Max zip-up hoodie", category: "Clothing", color: "Navy blue", description: "Navy hooded zip-up sweatshirt with front pockets and a small Max label at the neck.", status: "available", photos: ["real items/IMG_9273.JPG", "real items/IMG_9274.JPG"], location: "", notes: "" }
       ];
       const $ = (selector) => document.querySelector(selector);
       let state = loadState();
@@ -792,13 +796,32 @@
       }
 
       function loadState() {
+        let saved;
+        let loadedState;
         try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          return saved ? JSON.parse(saved) : { items: demoItems, inquiries: [] };
+          saved = localStorage.getItem(STORAGE_KEY);
+          loadedState = saved ? JSON.parse(saved) : { items: [], inquiries: [] };
+          if (!Array.isArray(loadedState.items) || !Array.isArray(loadedState.inquiries)) {
+            throw new Error("Saved Buddy data has an invalid shape.");
+          }
         } catch (error) {
           console.error("Could not load Buddy data from this browser.", error);
-          return { items: demoItems, inquiries: [] };
+          saved = null;
+          loadedState = { items: [], inquiries: [] };
         }
+        const previousItemCount = loadedState.items.length;
+        loadedState.items = loadedState.items.filter((item) => !item.demo);
+        const existingIds = new Set(loadedState.items.map((item) => item.id));
+        const newItems = realItems.filter((item) => !existingIds.has(item.id));
+        loadedState.items.push(...newItems);
+        if (!saved || newItems.length || loadedState.items.length !== previousItemCount) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(loadedState));
+          } catch (error) {
+            console.error("Could not save the initial Buddy inventory in this browser.", error);
+          }
+        }
+        return loadedState;
       }
       function saveState() {
         try {
@@ -814,7 +837,7 @@
         return String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
       }
       function formatDate(value) {
-        if (!value) return "Recently found";
+        if (!value) return "Date not recorded";
         const date = new Date(value + "T12:00:00");
         return Number.isNaN(date.getTime()) ? "Recently found" : date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
       }
